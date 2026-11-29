@@ -267,6 +267,7 @@ html.locked .stage *, html.locked .stage .rays { animation-play-state: paused !i
 .motes span { position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%; animation: rise linear infinite; }
 @keyframes rise { from { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } to { transform: translateY(-110vh) translateX(20px); opacity: 0; } }
 .hero-copy { position: relative; z-index: 2; }
+.hero .when.tease { font-family: var(--f-display); font-style: italic; font-size: 1.1rem; letter-spacing: .02em; text-transform: none; color: var(--maroon); }
 .hero .hero-orn { display: block; width: min(70%, 15rem); height: 3.4rem; margin: 1.4rem auto 0; color: var(--gold); }
 .eyebrow { font-family: var(--f-display); font-size: .85rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
 .hero h1 {
@@ -629,10 +630,10 @@ section { position: relative; padding-block: 4.5rem; }
   <div class="motes" id="motes" aria-hidden="true"></div>
 
   <div class="wrap hero-copy">
-    <p class="eyebrow">Save the date</p>
+    <p class="eyebrow">With joy in our hearts</p>
     <h1>M Prasad Babu Naik <span class="amp">&amp;</span> K S Shivanjali</h1>
     <p class="married">are getting married</p>
-    <p class="when">18th December 2026</p>
+    <p class="when tease">Tap the hearts below to find out when</p>
     <svg class="orn hero-orn" aria-hidden="true"><use href="#ornament"/></svg>
     <a class="scroll-cue" href="#invite">SCROLL
       <svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l11 11L24 2"/></svg>
