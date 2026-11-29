@@ -382,6 +382,8 @@ section { position: relative; padding-block: 4.5rem; }
   background: #fffdf8; border-radius: 28px; padding: 1.8rem 1.4rem;
   border: 1px solid rgba(179,133,42,.25); box-shadow: 0 18px 40px rgba(59,37,25,.1);
 }
+.venues { display: grid; gap: 1.6rem; }
+.venue-card .vc-te { font-family: var(--f-telugu); font-size: .9rem; color: var(--gold); margin-bottom: .1rem; }
 .card h3 { font-size: 2rem; color: var(--ink); margin-bottom: 1rem; }
 .facts { list-style: none; padding: 0; margin: 0 0 1.6rem; display: grid; gap: .8rem; color: var(--ink-soft); font-size: 1.05rem; }
 .facts li { display: flex; align-items: center; gap: .8rem; }
@@ -887,7 +889,6 @@ section { position: relative; padding-block: 4.5rem; }
         <div class="event-foot">
           <p class="place" id="recVenue">Venue to be announced</p>
           <p class="soon" id="recSoon">Dinner &amp; celebrations · details will be shared soon</p>
-          <a id="recMap" target="_blank" rel="noopener" href="#" hidden>Open in Google Maps ↗</a>
         </div>
       </div>
       </div>
@@ -900,27 +901,33 @@ section { position: relative; padding-block: 4.5rem; }
       <div class="head reveal">
         <svg class="orn" aria-hidden="true"><use href="#ornament"/></svg>
         <p class="script">Find Us</p>
-        <h2>The Venue</h2>
+        <h2>The Venues</h2>
         <p class="sub">Where &amp; When</p>
       </div>
-      <div class="card reveal">
-        <h3>Venue</h3>
+<div class="venues">
+      <div class="card venue-card reveal">
+        <p class="vc-te" lang="te">కళ్యాణవేదిక</p>
+        <h3>Wedding</h3>
         <ul class="facts">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="venueName">Chandra Reddy Gardens, Sai Nagar, Kompally, Hyderabad 500100</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Chandra Reddy Gardens, Sai Nagar, Kompally, Secunderabad, Hyderabad 500100</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Friday, 18th December 2026</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10:36 AM · Subha Makara Lagnam</li>
         </ul>
-        <a class="btn solid" id="dirBtn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chandra%20Reddy%20Gardens%2C%20Sai%20Nagar%2C%20Kompally%2C%20Hyderabad%20500100">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Get Directions</a>
-        <a class="btn ghost" id="mapBtn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/web5jMVZwoD8qE6c6">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>Open Google Maps</a>
+        <a class="btn solid" id="dirBtn" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Get Directions</a>
+        <a class="btn ghost" id="mapBtn" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>Open in Google Maps</a>
       </div>
-      <a class="map reveal" id="mapCard" target="_blank" rel="noopener" href="https://maps.app.goo.gl/web5jMVZwoD8qE6c6" aria-label="Open the venue in Google Maps">
-        <span class="open">Open in Maps ↗</span>
-        <span class="shadow"></span>
-        <span class="pin"><svg viewBox="0 0 44 54"><path d="M22 53S4 32 4 20a18 18 0 0 1 36 0c0 12-18 33-18 33z" fill="#7d1626"/><circle cx="22" cy="20" r="8" fill="#fffaf0"/><path d="M22 15l1.5 3.5 3.5.5-2.6 2.4.7 3.6-3.1-1.8-3.1 1.8.7-3.6L17 19l3.5-.5z" fill="#b3852a"/></svg></span>
-        <span class="label">Chandra Reddy Gardens</span>
-      </a>
+      <div class="card venue-card reveal">
+        <p class="vc-te" lang="te">రిసెప్షన్ &amp; విందు</p>
+        <h3>Reception &amp; Lunch</h3>
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Moksha Serene, 22-4-62/1A, Reddigunta, Mangalam, Tirupati 517507</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Friday, 25th December 2026</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:00 Noon onwards</li>
+        </ul>
+        <a class="btn solid" id="recDirBtn" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Get Directions</a>
+        <a class="btn ghost" id="recMapBtn" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>Open in Google Maps</a>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -962,6 +969,7 @@ const WEDDING = {
     time: "12:00 Noon onwards",
     venue: "Moksha Serene, Tirupati",
     address: "22-4-62/1A, Reddigunta, Mangalam, Tirupati",
+    directionsQuery: "Hotel Moksh Serene, 22-4-62/1A, Reddigunta, Mangalam, Tirupati 517507",
     mapsLink: "https://maps.app.goo.gl/RuYqJUDHFaJRPdEu6"
   }
 };
@@ -974,7 +982,7 @@ const WEDDING = {
   /* ---------- links ---------- */
   const q = encodeURIComponent(WEDDING.venueQuery);
   $("#dirBtn").href = "https://www.google.com/maps/dir/?api=1&destination=" + q;
-  $("#mapBtn").href = $("#mapCard").href = WEDDING.mapsLink || "https://www.google.com/maps/search/?api=1&query=" + q;
+  $("#mapBtn").href = WEDDING.mapsLink || "https://www.google.com/maps/search/?api=1&query=" + q;
   const gcal = d => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   $("#calBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + "&text=" + encodeURIComponent(WEDDING.title)
@@ -1424,7 +1432,8 @@ const WEDDING = {
     if (rc.date) $("#recDate").textContent = rc.date;
     if (rc.time) $("#recTime").textContent = rc.time;
     if (rc.venue) { $("#recVenue").textContent = rc.venue; $("#recSoon").textContent = "Reception & lunch" + (rc.address ? " · " + rc.address : ""); }
-    if (rc.mapsLink) { const a = $("#recMap"); a.href = rc.mapsLink; a.hidden = false; }
+    $("#recDirBtn").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(rc.directionsQuery || rc.address || rc.venue);
+    $("#recMapBtn").href = rc.mapsLink || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(rc.address || rc.venue));
 
     const stars = $("#stars");
     for (let i = 0; i < 40; i++) { const st = document.createElement("i"); st.style.left = rand(0, 100) + "%"; st.style.top = rand(0, 100) + "%"; st.style.animationDelay = -rand(0, 3) + "s"; st.style.opacity = rand(.4, 1); stars.appendChild(st); }
