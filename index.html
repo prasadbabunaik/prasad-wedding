@@ -239,8 +239,8 @@ html.locked .stage *, html.locked .stage .rays { animation-play-state: paused !i
   display: grid; align-items: start;
   padding-block: 7.5rem calc(min(100vw, 30rem) * 1.175 * .84);
   background:
-    radial-gradient(ellipse 55% 30% at 50% 66%, rgba(255,214,150,.6), transparent 70%),
-    linear-gradient(180deg, var(--paper-2) 0%, #dfe9ef 12%, #e9eef0 30%, #f9e8d4 56%, #f7d3ae 100%);
+    radial-gradient(ellipse 60% 34% at 50% 70%, rgba(255,222,160,.55), transparent 72%),
+    linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 40%, #f8ead6 100%);
   color: #5c0f1b;
   text-align: center;
   isolation: isolate;
@@ -622,25 +622,17 @@ section { position: relative; padding-block: 4.5rem; }
 <!-- Hero -->
 <header class="hero" id="top">
   <canvas class="garland" id="garland" aria-hidden="true"></canvas>
-  <svg class="birds" viewBox="-30 -8 60 26" aria-hidden="true"><g fill="none" stroke="#5a4a44" stroke-width="1.6" stroke-linecap="round"><path class="bird" d="M-8 0Q-4-5 0 0Q4-5 8 0"/><path class="bird" d="M14 10Q17-4 20 10Q23-4 26 10" style="animation-delay:-.2s"/><path class="bird" d="M-26 14Q-23 10-20 14Q-17 10-14 14" style="animation-delay:-.1s"/></g></svg>
-  <div class="cloud" style="top:30%;width:44%;animation-duration:75s;animation-delay:-20s" aria-hidden="true"></div>
-  <div class="cloud" style="top:44%;width:56%;animation-duration:95s;animation-delay:-60s" aria-hidden="true"></div>
-  <div class="cloud" style="top:58%;width:36%;animation-duration:85s;animation-delay:-40s" aria-hidden="true"></div>
   <svg class="scene-hero" viewBox="0 0 400 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <linearGradient id="hsStone" x1="0" x2="1"><stop offset="0" stop-color="#f4e1c0"/><stop offset=".45" stop-color="#e7c99c"/><stop offset="1" stop-color="#c29a6c"/></linearGradient>
       <linearGradient id="hsStoneD" x1="0" x2="1"><stop offset="0" stop-color="#ddbb8d"/><stop offset="1" stop-color="#a77e56"/></linearGradient>
       <linearGradient id="hsGold" x1="0" x2="1"><stop offset="0" stop-color="#b3852a"/><stop offset=".5" stop-color="#ffe08a"/><stop offset="1" stop-color="#b3852a"/></linearGradient>
-      <radialGradient id="hsDoor" cx=".5" cy=".75" r=".75"><stop offset="0" stop-color="#fff1b8"/><stop offset=".5" stop-color="#ffb341"/><stop offset="1" stop-color="#8a3a10"/></radialGradient>
+      <radialGradient id="hsDoor" cx=".5" cy=".8" r=".8"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#ffc560"/><stop offset="1" stop-color="#e59a3a"/></radialGradient>
+      <radialGradient id="hsHalo"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
       <linearGradient id="hsGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c77a"/><stop offset="1" stop-color="#6f9a48"/></linearGradient>
       <filter id="hsBlur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
     </defs>
-    <g id="hsBack"></g>
-    <rect x="0" y="402" width="400" height="40" fill="#ecd6b2"/><rect x="0" y="398" width="400" height="6" fill="#d8b98d"/>
     <g id="hsGopuram"></g>
-    <rect x="0" y="438" width="400" height="32" fill="url(#hsGrass)"/>
-    <path d="M182 438H218L246 470H154Z" fill="#ead5ae"/>
-    <g id="hsFront"></g>
   </svg>
   <div class="motes" id="motes" aria-hidden="true"></div>
 
@@ -1095,55 +1087,37 @@ const WEDDING = {
     hio.observe(hero);
   } else hero.classList.add("inview");
 
-  /* ---------- hero scene: gopuram, palms and bushes ---------- */
+  /* ---------- hero scene: gold line-art temple with lamp stands ---------- */
   (() => {
-    const cx = 200, baseTop = 330, ground = 440, T = 6, TH = 31;
-    let g = `<rect x="96" y="${baseTop}" width="208" height="${ground - baseTop}" fill="url(#hsStone)"/>`
-      + `<rect x="90" y="${ground - 14}" width="220" height="14" fill="url(#hsStoneD)"/><rect x="92" y="${baseTop}" width="216" height="7" fill="url(#hsStoneD)"/>`;
-    [108, 140, 260, 292].forEach(x => { g += `<rect x="${x - 2}" y="${baseTop + 10}" width="4" height="${ground - baseTop - 26}" fill="#a77e56" opacity=".45"/>`; });
-    [124, 276].forEach(x => { g += `<path d="M${x - 7} 400V352a7 7 0 0 1 14 0V400Z" fill="#9c7650" opacity=".8"/><circle cx="${x}" cy="364" r="3" fill="#e7c99c"/><path d="M${x - 3} 380h6v14h-6z" fill="#e7c99c" opacity=".8"/>`; });
-    g += `<path class="hs-door" d="M182 ${ground}V368Q200 344 218 368V${ground}Z" fill="url(#hsDoor)"/><path d="M182 ${ground}V368Q200 344 218 368V${ground}" fill="none" stroke="#8a6a4a" stroke-width="3"/>`;
+    const cx = 200, baseTop = 330, ground = 440, T = 6, TH = 31, S = "#b98d3a", F = "rgba(255,250,242,.92)";
+    let g = `<circle cx="200" cy="150" r="120" fill="url(#hsHalo)"/>`;
+    g += `<path d="M20 ${ground}H380" stroke="${S}" stroke-width="1.4"/><path d="M60 ${ground + 8}H340" stroke="${S}" stroke-width=".8" stroke-dasharray="1 6" stroke-linecap="round"/>`;
+    g += `<rect x="96" y="${baseTop}" width="208" height="${ground - baseTop}" fill="${F}" stroke="${S}" stroke-width="1.6"/>`
+      + `<path d="M90 ${ground - 12}H310M92 ${baseTop + 7}H308" stroke="${S}" stroke-width="1.2"/>`;
+    [116, 140, 260, 284].forEach(x => { g += `<path d="M${x} ${baseTop + 16}V${ground - 18}" stroke="${S}" stroke-width=".9"/>`; });
+    [128, 272].forEach(x => { g += `<path d="M${x - 8} 404V356a8 8 0 0 1 16 0V404Z" fill="none" stroke="${S}" stroke-width="1.2"/><circle cx="${x}" cy="370" r="2.6" fill="${S}"/>`; });
+    g += `<path d="M180 ${ground}V368Q200 340 220 368V${ground}Z" fill="url(#hsDoor)" opacity=".85"/><path d="M180 ${ground}V368Q200 340 220 368V${ground}" fill="none" stroke="${S}" stroke-width="1.8"/>`
+      + `<path d="M172 ${ground}V364Q200 328 228 364V${ground}" fill="none" stroke="${S}" stroke-width=".9"/>`;
     for (let i = 0; i < T; i++) {
       const yb = baseTop - i * TH, yt = yb - TH, wb = 104 - i * 11, wt = wb - 6;
-      g += `<path d="M${cx - wb} ${yb}L${cx - wt} ${yt + 5}H${cx + wt}L${cx + wb} ${yb}Z" fill="url(#hsStone)"/>`;
-      g += `<path d="M${cx + wt * .4} ${yt + 5}H${cx + wt}L${cx + wb} ${yb}H${cx + wb * .4}Z" fill="#7a5233" opacity=".14"/>`;
-      const n = Math.max(3, Math.floor(2 * wt / 13)), sp = (2 * wt - 8) / n;
-      for (let j = 0; j < n; j++) {
-        const x = cx - wt + 4 + sp * (j + .5);
-        g += `<path d="M${(x - 3).toFixed(1)} ${yb - 4}V${yt + 14}a3 3 0 0 1 6 0V${yb - 4}Z" fill="#9c7650" opacity=".7"/><circle cx="${x.toFixed(1)}" cy="${yt + 17}" r="1.4" fill="#f1dbb6"/>`;
-      }
-      g += `<rect x="${cx - wt - 5}" y="${yt}" width="${2 * wt + 10}" height="6" rx="2" fill="url(#hsStoneD)"/>`;
-      for (let x = cx - wt; x <= cx + wt; x += 11) g += `<path d="M${x - 3} ${yt + 1}a3 3 0 0 1 6 0" fill="none" stroke="#f4e1c0" stroke-width="1" opacity=".8"/>`;
+      g += `<path d="M${cx - wb} ${yb}L${cx - wt} ${yt + 5}H${cx + wt}L${cx + wb} ${yb}Z" fill="${F}" stroke="${S}" stroke-width="1.3"/>`;
+      const n = Math.max(3, Math.floor(2 * wt / 14)), sp = (2 * wt - 8) / n;
+      for (let j = 0; j < n; j++) { const x = cx - wt + 4 + sp * (j + .5); g += `<path d="M${(x - 3).toFixed(1)} ${yb - 5}V${yt + 14}a3 3 0 0 1 6 0V${yb - 5}" fill="none" stroke="${S}" stroke-width=".8"/>`; }
+      g += `<rect x="${cx - wt - 5}" y="${yt}" width="${2 * wt + 10}" height="6" rx="2" fill="${F}" stroke="${S}" stroke-width="1.1"/>`;
+      for (let x = cx - wt + 2; x <= cx + wt; x += 12) g += `<circle cx="${x}" cy="${yt + 3}" r="1" fill="${S}"/>`;
     }
     const ty = baseTop - T * TH;
-    g += `<path d="M${cx - 40} ${ty}Q${cx - 40} ${ty - 30} ${cx} ${ty - 32}Q${cx + 40} ${ty - 30} ${cx + 40} ${ty}Z" fill="url(#hsStone)"/>`
-      + `<path d="M${cx + 8} ${ty - 31}Q${cx + 40} ${ty - 30} ${cx + 40} ${ty}H${cx + 8}Z" fill="#7a5233" opacity=".14"/>`
-      + `<circle cx="${cx - 40}" cy="${ty - 10}" r="9" fill="url(#hsStoneD)"/><circle cx="${cx - 40}" cy="${ty - 10}" r="4" fill="#8a6a4a"/>`
-      + `<circle cx="${cx + 40}" cy="${ty - 10}" r="9" fill="url(#hsStoneD)"/><circle cx="${cx + 40}" cy="${ty - 10}" r="4" fill="#8a6a4a"/>`;
-    for (let k = -3; k <= 3; k++) {
-      const x = cx + k * 10, y = ty - 31 + k * k * .55;
-      g += `<ellipse cx="${x}" cy="${y - 3}" rx="3.4" ry="3.2" fill="url(#hsGold)"/><path d="M${x} ${y - 16}l-1.7 10h3.4z" fill="url(#hsGold)"/>`;
-    }
+    g += `<path d="M${cx - 40} ${ty}Q${cx - 40} ${ty - 30} ${cx} ${ty - 32}Q${cx + 40} ${ty - 30} ${cx + 40} ${ty}Z" fill="${F}" stroke="${S}" stroke-width="1.4"/>`
+      + `<path d="M${cx - 30} ${ty - 4}Q${cx} ${ty - 26} ${cx + 30} ${ty - 4}" fill="none" stroke="${S}" stroke-width=".8"/>`
+      + `<circle cx="${cx - 40}" cy="${ty - 10}" r="8" fill="${F}" stroke="${S}" stroke-width="1.2"/><circle cx="${cx + 40}" cy="${ty - 10}" r="8" fill="${F}" stroke="${S}" stroke-width="1.2"/>`;
+    for (let k = -3; k <= 3; k++) { const x = cx + k * 10, y = ty - 31 + k * k * .55; g += `<ellipse cx="${x}" cy="${y - 3}" rx="3.4" ry="3.2" fill="url(#hsGold)"/><path d="M${x} ${y - 16}l-1.7 10h3.4z" fill="url(#hsGold)"/>`; }
+    // brass lamp stands (deepa stambham) either side
+    [44, 356].forEach(x => {
+      g += `<rect x="${x - 1.8}" y="250" width="3.6" height="${ground - 250}" fill="url(#hsGold)"/><path d="M${x - 16} ${ground}h32l-6-10h-20z" fill="url(#hsGold)"/>`;
+      [[270, 20], [318, 26], [366, 32]].forEach(([y, w]) => { g += `<path d="M${x - w / 2} ${y}q${w / 2} 9 ${w} 0z" fill="url(#hsGold)"/><path d="M${x - w / 2} ${y}h${w}" stroke="#9c6f1c" stroke-width=".8"/>`; for (const dx of [-w / 2 + 3, 0, w / 2 - 3]) g += `<path d="M${x + dx} ${y - 8}q3 4 0 7q-3-3 0-7z" fill="#ffb02e"/>`; });
+      g += `<path d="M${x} 236q8 10 0 16q-8-6 0-16z" fill="#ffb02e"/><ellipse cx="${x}" cy="248" rx="7" ry="3" fill="url(#hsGold)"/>`;
+    });
     $("#hsGopuram").innerHTML = g;
-
-    const palm = (x, base, h, lean, scale, tone, cls) => {
-      const tx = x + lean, ty2 = base - h;
-      let p = `<path d="M${x} ${base}Q${x + lean * .2} ${base - h * .6} ${tx} ${ty2}" stroke="#8b6b4a" stroke-width="${7 * scale}" fill="none" stroke-linecap="round"/>`
-        + `<path d="M${x} ${base}Q${x + lean * .2} ${base - h * .6} ${tx} ${ty2}" stroke="#6e5236" stroke-width="${7 * scale}" fill="none" stroke-dasharray="1.5 6" opacity=".6"/>`;
-      let f = "";
-      [-160, -130, -100, -70, -40, -10, 20, 200, 230].forEach((deg, i) => {
-        const a = deg * Math.PI / 180, L = (58 + (i % 3) * 8) * scale, dx = Math.cos(a) * L, dy = Math.sin(a) * L * .55 + L * .32, nx = -Math.sin(a), ny = Math.cos(a);
-        f += `<path d="M0 0Q${(dx * .5 + nx * 12 * scale).toFixed(1)} ${(dy * .5 - 14 * scale).toFixed(1)} ${dx.toFixed(1)} ${dy.toFixed(1)}Q${(dx * .5 - nx * 3).toFixed(1)} ${(dy * .5 - 6 * scale).toFixed(1)} 0 0Z" fill="${i % 2 ? tone[0] : tone[1]}"/>`;
-      });
-      f += `<circle cx="-3" cy="5" r="${3.6 * scale}" fill="#7a5a2a"/><circle cx="4" cy="6" r="${3.4 * scale}" fill="#8a6a34"/>`;
-      return p + `<g transform="translate(${tx} ${ty2})"><g class="fronds ${cls}">${f}</g></g>`;
-    };
-    const bush = (x, y, r, c) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .6}" fill="${c}"/><ellipse cx="${x - r * .5}" cy="${y + 2}" rx="${r * .6}" ry="${r * .45}" fill="${c}" opacity=".9"/>`;
-    $("#hsBack").innerHTML = palm(92, 404, 160, 10, .75, ["#7aa36a", "#8fb57c"], "b") + palm(316, 404, 150, -8, .7, ["#7aa36a", "#8fb57c"], "");
-    let front = palm(34, 452, 250, 30, 1, ["#3f7a3a", "#56924a"], "") + palm(370, 452, 230, -30, 1, ["#3f7a3a", "#56924a"], "b")
-      + bush(96, 438, 22, "#5e8f45") + bush(304, 438, 24, "#5e8f45") + bush(150, 444, 14, "#6f9e52") + bush(254, 444, 14, "#6f9e52");
-    for (let i = 0; i < 26; i++) front += `<circle cx="${(Math.random() * 400).toFixed(0)}" cy="${(446 + Math.random() * 22).toFixed(0)}" r="1.6" fill="${["#e2546a", "#ffd34d", "#fff"][i % 3]}"/>`;
-    $("#hsFront").innerHTML = front;
   })();
 
   /* ---------- hero motes ---------- */
