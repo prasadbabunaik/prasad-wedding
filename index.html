@@ -538,6 +538,18 @@ section { position: relative; padding-block: 4.5rem; }
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
   #petals, .motes { display: none; }
 }
+/* ---------- Desktop and tablets: show the invitation as a centred phone-width card ---------- */
+@media (min-width: 640px) {
+  html { background:
+    radial-gradient(circle at 50% 30%, rgba(255,250,240,.9), rgba(255,250,240,0) 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='%23b3852a' fill-opacity='.10'%3E%3Cpath d='M28 12c4.5 7 4.5 12.5 0 16.5-4.5-4-4.5-9.5 0-16.5zM28 44c-4.5-7-4.5-12.5 0-16.5 4.5 4 4.5 9.5 0 16.5zM12 28c7-4.5 12.5-4.5 16.5 0-4 4.5-9.5 4.5-16.5 0zM44 28c-7 4.5-12.5 4.5-16.5 0 4-4.5 9.5-4.5 16.5 0z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 56px 56px,
+    linear-gradient(180deg, #f3e3cc, #ead2b4); background-attachment: fixed; }
+  body { max-width: 460px; margin: 0 auto; box-shadow: 0 0 0 1px rgba(179,133,42,.35), 0 30px 80px rgba(90,40,20,.25); position: relative; }
+  .doors, #petals { left: 50%; right: auto; width: 460px; transform: translateX(-50%); }
+  .music { right: calc(50% - 230px + 16px); }
+  .stage { max-height: 52rem; }
+}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
